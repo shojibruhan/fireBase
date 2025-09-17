@@ -42,4 +42,4 @@ const logInWithEmailAndPassword = async (email, password) => {
     throw error;
   }
 };
-export { logInWithEmailAndPassword, registerWithEmailAndPassword };
+export { auth, logInWithEmailAndPassword, registerWithEmailAndPassword };
