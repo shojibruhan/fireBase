@@ -1,6 +1,10 @@
 // Import the functions you need from the SDKs you need
 import { initializeApp } from "firebase/app";
-import { createUserWithEmailAndPassword, getAuth } from "firebase/auth";
+import {
+  createUserWithEmailAndPassword,
+  getAuth,
+  signInWithEmailAndPassword,
+} from "firebase/auth";
 // TODO: Add SDKs for Firebase products that you want to use
 // https://firebase.google.com/docs/web/setup#available-libraries
 
@@ -25,9 +29,17 @@ const registerWithEmailAndPassword = async (email, password) => {
     console.log("user", user);
     return user;
   } catch (err) {
-    console.error("firebase.js => error: ", err);
+    console.error("firebase.js => register error: ", err);
     throw err;
   }
 };
-
-export { registerWithEmailAndPassword };
+const logInWithEmailAndPassword = async (email, password) => {
+  try {
+    const response = await signInWithEmailAndPassword(auth, email, password);
+    return response;
+  } catch (error) {
+    console.error("firebase.js => login error: ", error);
+    throw error;
+  }
+};
+export { logInWithEmailAndPassword, registerWithEmailAndPassword };
