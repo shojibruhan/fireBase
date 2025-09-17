@@ -6,7 +6,7 @@ import { auth } from "../firebase";
 
 const Home = () => {
   const navigate = useNavigate();
-  const [user, loading, error] = useAuthState(auth);
+  const [user, loading] = useAuthState(auth);
 
   const handleLogOut = () => {
     console.log("object");
