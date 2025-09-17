@@ -3,8 +3,10 @@ import { initializeApp } from "firebase/app";
 import {
   createUserWithEmailAndPassword,
   getAuth,
+  GoogleAuthProvider,
   sendPasswordResetEmail,
   signInWithEmailAndPassword,
+  signInWithPopup,
 } from "firebase/auth";
 // TODO: Add SDKs for Firebase products that you want to use
 // https://firebase.google.com/docs/web/setup#available-libraries
@@ -22,6 +24,7 @@ const firebaseConfig = {
 // Initialize Firebase
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
+const googleAutthProvider = new GoogleAuthProvider();
 
 const registerWithEmailAndPassword = async (email, password) => {
   try {
@@ -54,9 +57,21 @@ const sendPasswordReset = async (email) => {
   }
 };
 
+const signInWithGoogle = async () => {
+  try {
+    const res = await signInWithPopup(auth, googleAutthProvider);
+    const user = res.user;
+    return user;
+  } catch (error) {
+    console.error("firebase.js => google signIn error: ", error);
+    throw error;
+  }
+};
+
 export {
   auth,
   logInWithEmailAndPassword,
   registerWithEmailAndPassword,
   sendPasswordReset,
+  signInWithGoogle,
 };

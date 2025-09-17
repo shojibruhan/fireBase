@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
-import { logInWithEmailAndPassword } from "../firebase";
+import { logInWithEmailAndPassword, signInWithGoogle } from "../firebase";
 
 const LogIn = () => {
   const navigate = useNavigate();
@@ -16,6 +16,12 @@ const LogIn = () => {
     } catch (error) {
       console.log(error);
     }
+  };
+
+  const handleSocialLogIn = async () => {
+    const user = await signInWithGoogle();
+    console.log(user);
+    navigate("/");
   };
   return (
     <div className="flex flex-col justify-center items-center p-6 border border-gray-400 bg-cyan-300 w-xl h-1/2 mx-auto mt-20 rounded-md shadow">
@@ -45,13 +51,29 @@ const LogIn = () => {
             className="mx-2 my-2 p-1 border border-gray-600 rounded-sm"
           />
         </div>
-        <button
-          className="bg-black px-3 py-1 rounded-md text-white shadow-md m-auto my-9 hover:bg-gray-600"
-          type="submit"
-          onClick={handleLogIn}
-        >
-          Log In
-        </button>
+        <div className="flex">
+          <button
+            className="bg-black px-3 py-1 rounded-md text-white shadow-md m-auto  hover:bg-gray-600"
+            type="submit"
+            onClick={handleLogIn}
+          >
+            Log In
+          </button>
+          <button
+            className="bg-gray-600 px-3 py-1 rounded-md text-white shadow-md m-auto  hover:bg-gray-600 flex text-center align-middle"
+            type="submit"
+            onClick={handleSocialLogIn}
+          >
+            <img
+              width="24"
+              height="24"
+              src="https://img.icons8.com/fluency/48/google-logo.png"
+              alt="google-logo"
+              className="py-1"
+            />
+            <p className="text-center mt-1 ml-3 font-semibold">Google</p>
+          </button>
+        </div>
       </form>
       <div className="flex justify-between">
         <p className="my-2 w-1/3 text-xs">
