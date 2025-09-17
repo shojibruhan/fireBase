@@ -53,12 +53,23 @@ const LogIn = () => {
           Log In
         </button>
       </form>
-      <p className="my-2 mb-10">
-        Don't Have any Account?
-        <NavLink to="/register" className="underline italic text-blue-800 p-1 ">
-          Register
-        </NavLink>
-      </p>
+      <div className="flex justify-between">
+        <p className="my-2 w-1/3 text-xs">
+          Don't Have any Account?
+          <NavLink
+            to="/register"
+            className="underline italic text-blue-800 p-1 "
+          >
+            Register
+          </NavLink>
+        </p>
+        <p className="my-2  w-1/3 text-xs">
+          Forgot Password?
+          <NavLink to="/reset" className="underline italic text-blue-800 p-1 ">
+            Reset Password
+          </NavLink>
+        </p>
+      </div>
     </div>
   );
 };

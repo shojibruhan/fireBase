@@ -3,6 +3,7 @@ import { initializeApp } from "firebase/app";
 import {
   createUserWithEmailAndPassword,
   getAuth,
+  sendPasswordResetEmail,
   signInWithEmailAndPassword,
 } from "firebase/auth";
 // TODO: Add SDKs for Firebase products that you want to use
@@ -42,4 +43,20 @@ const logInWithEmailAndPassword = async (email, password) => {
     throw error;
   }
 };
-export { auth, logInWithEmailAndPassword, registerWithEmailAndPassword };
+
+const sendPasswordReset = async (email) => {
+  try {
+    await sendPasswordResetEmail(auth, email);
+    console.log(email);
+  } catch (error) {
+    console.error("firebase.js => reset error: ", error);
+    throw error;
+  }
+};
+
+export {
+  auth,
+  logInWithEmailAndPassword,
+  registerWithEmailAndPassword,
+  sendPasswordReset,
+};
